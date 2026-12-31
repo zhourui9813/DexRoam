@@ -1,16 +1,34 @@
 <div align="center">
 
-# DexRoam: Learning Mobile Bimanual Dexterous Manipulation from Egocentric Whole-Body Human Demonstrations
+# DexRoam
+
+**Learning Mobile Bimanual Dexterous&nbsp;Manipulation<br>from Egocentric Whole-Body Human&nbsp;Demonstrations**
+
+**CoRL 2026** &nbsp;·&nbsp; [Paper (PDF)](https://dexroam.github.io/assets/paper/DexRoam_Paper.pdf) &nbsp;·&nbsp; [Video](https://youtu.be/-uQx2pn8hkc)
 
 [![Website](https://img.shields.io/badge/Website-DexRoam-1f6feb.svg)](https://dexroam.github.io/) [![arXiv](https://img.shields.io/badge/arXiv-2609.35761-b31b1b.svg)](https://arxiv.org/abs/2609.35761) [![Policy Training Code](https://img.shields.io/badge/Policy%20Training-Code-181717?logo=github&logoColor=white)](https://github.com/zhourui9813/DexRoam-Policy-Training) [![Hardware](https://img.shields.io/badge/Hardware-Google%20Docs-4285F4?logo=googledocs&logoColor=white)](https://docs.google.com/document/d/1fHvN4iPmd4ubBjKe_wXvZgA8-xidLD2B3mQOxtPLVF0/edit?tab=t.0) [![Dataset](https://img.shields.io/badge/Dataset-Hugging%20Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/zhourui9813/DexRoam_Realworld_Data)
 
-[**Rui Zhou**](https://zhourui9813.github.io/)<sup>1,2,\*</sup>,
-[**Yibo Yuan**](https://xiaoxiaoabo.github.io/)<sup>4,2,\*</sup>,
-[**Junkai Zhao**](https://openreview.net/profile?id=~Junkai_Zhao1)<sup>2,\*,†</sup>,
-[**Fangyuan Zhao**](https://scholar.google.com.hk/citations?hl=zh-CN&user=opKtK9oAAAAJ)<sup>3</sup>,
-[**Xiaoguang Zhao**](https://openreview.net/profile?id=~Xiaoguang_Zhao1)<sup>5</sup>,
-[**Shanghang Zhang**](https://scholar.google.com/citations?user=voqw10cAAAAJ)<sup>3,✉</sup>,
-[**Sirui Han**](https://siruihan2024.github.io/)<sup>1,✉</sup>
+<p>
+  <a href="https://dexroam.github.io/#capture">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/media/human_data_collection_dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/media/human_data_collection_light.png">
+      <img src="./assets/media/human_data_collection_light.png" width="39%" alt="DexRoam uses a Meta Quest 3 and ZED Mini to record egocentric RGB, head pose, hand keypoints, and 33 body joints">
+    </picture>
+  </a>&nbsp;
+  <a href="https://dexroam.github.io/assets/video/human_data.mp4">
+    <img src="./assets/media/dexroam_capture.webp" width="56%" alt="A human demonstration and its synchronized whole-body trajectory">
+    <br>Full-resolution capture demo (25 s)
+  </a>
+</p>
+
+[**Rui&nbsp;Zhou**](https://zhourui9813.github.io/)<sup>1,2,\*</sup>,
+[**Yibo&nbsp;Yuan**](https://xiaoxiaoabo.github.io/)<sup>4,2,\*</sup>,
+[**Junkai&nbsp;Zhao**](https://openreview.net/profile?id=~Junkai_Zhao1)<sup>2,\*,†</sup>,
+[**Fangyuan&nbsp;Zhao**](https://scholar.google.com.hk/citations?hl=zh-CN&user=opKtK9oAAAAJ)<sup>3</sup>,<br>
+[**Xiaoguang&nbsp;Zhao**](https://openreview.net/profile?id=~Xiaoguang_Zhao1)<sup>5</sup>,
+[**Shanghang&nbsp;Zhang**](https://scholar.google.com/citations?user=voqw10cAAAAJ)<sup>3,✉</sup>,
+[**Sirui&nbsp;Han**](https://siruihan2024.github.io/)<sup>1,✉</sup>
 
 <sup>1</sup>The Hong Kong University of Science and Technology &nbsp;
 <sup>2</sup>Beijing Academy of Artificial Intelligence<br>
@@ -24,15 +42,21 @@
 
 ## 🔥 Highlights
 
-**DexRoam** unlocks motion-level human data for mobile bimanual dexterous manipulation by transforming egocentric whole-body demonstrations into a continuous, coupled, robot-compatible action space. It provides a complete pipeline for tracker-free human motion capture, human-to-robot alignment, and VLA-based policy learning, enabling scalable learning from human demonstrations.
+- 🥽 **Tracker-free capture** — Record first-person stereo video with a Meta Quest 3 and a ZED Mini, without external cameras or body-worn trackers.
+- 👐 **Whole-body tracking** — Synchronize head pose, hand keypoints, and 33 body joint poses with video in a single HDF5 file per demonstration.
+- 🤖 **Human-to-robot alignment** — Map whole-body motion to Astribot and finger movements to XHand, then resample the trajectory to the desired length.
+- 📈 **Data efficiency** — With human demonstrations, policies approached or matched [the robot-only baseline](https://dexroam.github.io/#data-efficiency) using **50% fewer robot demonstrations** (25 vs. 50).
 
-<p align="center"><img src="./assets/media/dexroam_teaser.png" alt="DexRoam tracker-free egocentric whole-body human data capture"></p>
+## 🚀 Quick Start
 
-This repository provides the motion-capture and human-to-robot alignment stages of DexRoam, covering synchronized egocentric stereo recording, whole-body and hand-motion capture, HDF5 inspection, Astribot whole-body alignment, XHand retargeting, and temporal resampling.
-<div align="center">
-  <img src="./assets/media/human_data_collection.gif" alt="Human data collection" width="800">
-</div>
+```bash
+git clone https://github.com/zhourui9813/DexRoam.git
+cd DexRoam
+```
 
+- **Record** your own demonstrations with the [capture setup guide](#-human-motion-capture).
+- **Replay or align** a DexRoam human recording. [Inspect the skeleton](#8-visualize-captured-trajectories) or [generate a robot trajectory](#-human-robot-alignment) without collecting robot data.
+- **Train** GR00T N1.7 or π₀.₅ in the [policy training repository](https://github.com/zhourui9813/DexRoam-Policy-Training). The [Hugging Face dataset](https://huggingface.co/datasets/zhourui9813/DexRoam_Realworld_Data) contains robot demonstrations for this step.
 
 ## 📋 Table of Contents
 
@@ -47,16 +71,21 @@ This repository provides the motion-capture and human-to-robot alignment stages 
   - [Collect Demonstrations](#7-collect-demonstrations)
   - [Visualize Captured Trajectories](#8-visualize-captured-trajectories)
 - [Human-Robot Alignment](#-human-robot-alignment)
+  - [Align a single episode without robot data](#align-a-single-episode-without-robot-data)
+  - [Match the average length of robot demonstrations](#match-the-average-length-of-robot-demonstrations)
 - [Acknowledgments](#-acknowledgments)
 - [Citation](#-citation)
 
 ## 📁 Repository Structure
 
+<details>
+<summary>View the directory tree</summary>
+
 ```text
 DexRoam/
 ├── assets/
 │   ├── 3d_model/                             # Quest 3 and ZED Mini mounting model
-│   └── media/                                # README images and setup videos
+│   └── media/                                # README images and animations
 ├── docs/
 │   ├── Ego_Wholebody_Mocap_Reference.md      # Architecture, configuration, and troubleshooting
 │   └── Human_Robot_Alignment_Reference.md    # Retargeting and resampling
@@ -74,17 +103,16 @@ DexRoam/
 │   ├── dexroam_alignment/                    # Alignment pipeline and CLI
 │   ├── configs/                              # XHand retargeting configuration
 │   ├── assets/xhand/                         # XHand URDF and meshes
-│   ├── tests/                                # Alignment and resampling tests
-│   └── third_party/                          # Pinned dex-retargeting source
+│   ├── third_party/                          # Pinned dex-retargeting source
+│   └── README.md                             # Alignment commands and options
 ├── scripts/
 │   └── play_human_skeleton_trajectory.py     # Open3D playback for captured human motion
 └── requirements.txt                          # Motion-capture environment
 ```
 
-> 📚 **Detailed References**
->
-> - **[Ego Whole-Body Mocap System Reference](./docs/Ego_Wholebody_Mocap_Reference.md)**: Code structure, Quest/ZED data flow, configuration parameters, runtime status, and troubleshooting.
-> - **[Human-Robot Alignment Reference](./docs/Human_Robot_Alignment_Reference.md)**: Detailed usage of human robot alignment.
+</details>
+
+[Capture configuration and troubleshooting](./docs/Ego_Wholebody_Mocap_Reference.md) · [Alignment and resampling options](./docs/Human_Robot_Alignment_Reference.md)
 
 ## 🥽 Human Motion Capture
 
@@ -177,7 +205,7 @@ Open the Quest Browser, navigate to `chrome://flags`, search for `webxr`, enable
 Create a Quest movement boundary that covers the full data-collection area and is large enough to avoid safety warnings during demonstrations.
 
 <div align="center">
-  <img src="./assets/media/VR_Edge.gif" alt="Build VR boundary" width="600">
+  <img src="./assets/media/VR_Edge.webp" alt="Drawing the Quest 3 movement boundary with a controller" width="600">
 </div>
 
 #### 5.3 Allow USB Access
@@ -275,14 +303,15 @@ Use the following workflow for each demonstration:
 > Discard demonstrations containing task failures, dropped objects, abnormal motion, tracking loss, or other invalid behavior.
 
 <div align="center">
-  <img src="./assets/media/VR_Video.gif" alt="VR browser stream" width="600">
+  <img src="./assets/media/VR_Video.webp" alt="Quest view showing hand tracking and the recording status changing from Ready to Recording" width="600">
 </div>
 
 ### 8. Visualize Captured Trajectories
 
-Use `scripts/play_human_skeleton_trajectory.py` to inspect a saved human-motion episode in Open3D. The viewer replays the body, hands, and head pose, and can also display the chest or head trajectory, ground grid, camera frustum, and recorded ZED image.
+To replay a saved human demonstration in Open3D, complete the [Python environment setup](#1-environment-setup) and run the following commands from the repository root. Playback does not require a connected headset or camera.
 
 ```bash
+conda activate dexroam-egodata
 python scripts/play_human_skeleton_trajectory.py path/to/episode0001.h5 --loop
 ```
 
@@ -301,18 +330,34 @@ python scripts/play_human_skeleton_trajectory.py path/to/episode0001.h5 --loop
 
 ## 🤖 Human-Robot Alignment
 
-The alignment module maps the captured human base, torso, arm, head, and hand motion into the Astribot–XHand representation. It can resample episodes to a fixed length, to the average length of a robot demonstration set, or by a playback-speed factor calculated independently for each episode.
+The alignment CLI converts a human recording into base, torso, arm, head, and hand trajectories for Astribot and XHand. It preserves the original frame count unless you select a resampling option.
 
-Create a separate environment and enter the module directory:
+From the repository root, create a separate Python 3.10 environment for the alignment CLI. These commands install the dependencies for the bundled `dex-retargeting` code.
 
 ```bash
-conda create -n dexroam-alignment python=3.10
+conda create -n dexroam-alignment python=3.10 pip
 conda activate dexroam-alignment
-pip install -r human_robot_alignment/requirements_alignment.txt
+python -m pip install "numpy>=2.2,<2.3" scipy h5py opencv-python==4.13.0.92 tqdm \
+  pin==3.4.0 "cmeel-urdfdom<5" cmeel-tinyxml2==10.0.0 \
+  nlopt torch pytransform3d==3.15.0 pyyaml lxml anytree
 cd human_robot_alignment
 ```
 
-Align a directory and resample each human episode to the average length of the robot demonstrations:
+### Align a single episode without robot data
+
+Replace `path/to/episode0001.h5` with a human recording from the [capture system](#7-collect-demonstrations). This example writes a 120-frame trajectory without camera images.
+
+```bash
+python -m dexroam_alignment path/to/episode0001.h5 \
+  -o ../output/episode0001_120.hdf5 \
+  --target-length 120 --no-write-images
+```
+
+The output file contains 120 timestamps in `/time`, along with the corresponding robot poses and hand commands. To include stereo images from a JPEG recording, omit `--no-write-images`.
+
+### Match the average length of robot demonstrations
+
+To align a directory of human episodes, use `--robot-dir` instead of `--target-length`. Choose an output directory outside both input directories.
 
 ```bash
 python -m dexroam_alignment path/to/human_dir \
@@ -321,7 +366,7 @@ python -m dexroam_alignment path/to/human_dir \
   --robot-dir path/to/robot_dir
 ```
 
-The files passed through `--robot-dir` are used only to determine the target sequence length; their poses are not used for retargeting. For input/output schemas and retargeting details, see the **[Human-Robot Alignment Reference](./docs/Human_Robot_Alignment_Reference.md)**.
+DexRoam reads only the episode lengths from `--robot-dir`. The human recordings supply all poses for retargeting. See the [Human-Robot Alignment Reference](./docs/Human_Robot_Alignment_Reference.md) for other resampling options.
 
 ## 🙏 Acknowledgments
 

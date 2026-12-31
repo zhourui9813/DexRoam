@@ -11,13 +11,12 @@ human_robot_alignment/
 ├── dexroam_alignment/     # Retarget pipeline, task runner, HDF5 I/O, and CLI
 ├── configs/               # XHand retargeting configuration
 ├── assets/xhand/          # XHand URDF and meshes
-├── third_party/           # Pinned dex-retargeting source snapshot
-├── docs/                  # Data contracts and coordinate conventions
-└── tests/                 # Retarget-only tests
+└── third_party/           # Pinned dex-retargeting source snapshot
 ```
 
-The mocap and retargeting runtimes are intentionally separate. Environment
-manifests will be added after their dependency versions are finalized.
+Follow the [alignment setup instructions](../README.md#-human-robot-alignment)
+to create a separate environment for this CLI. See the
+[alignment reference](../docs/Human_Robot_Alignment_Reference.md) for resampling options and interpolation rules.
 
 ## Commands
 
